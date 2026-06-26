@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imagiq — AI Image Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z" />
+          <path d="M19 15l.75 2.25L22 18l-2.25.75L19 21l-.75-2.25L16 18l2.25-.75z" />
+        </svg>
+        <span>Imagiq</span>
+        <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="new-chat-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        new session
+      </button>
+
+      <!-- Style Presets -->
+      <div class="sidebar-section">
+        <p class="sidebar-label">style</p>
+        <div class="style-list" role="group" aria-label="Image style">
+          <button class="style-item active" data-style="">✦ none</button>
+          <button class="style-item" data-style="photorealistic, DSLR quality">📷 photo</button>
+          <button class="style-item" data-style="anime style, vibrant">⛩ anime</button>
+          <button class="style-item" data-style="oil painting, textured">🎨 oil paint</button>
+          <button class="style-item" data-style="pixel art, 8-bit">🕹 pixel</button>
+          <button class="style-item" data-style="watercolor, soft edges">🌊 watercolor</button>
+          <button class="style-item" data-style="pencil sketch, hand drawn">✏️ sketch</button>
+          <button class="style-item" data-style="3D render, cinema 4D">🧊 3D render</button>
+        </div>
+      </div>
+
+      <!-- Image Size -->
+      <div class="sidebar-section">
+        <p class="sidebar-label">size</p>
+        <div class="size-list" role="group" aria-label="Image size">
+          <button class="size-item active" data-w="800" data-h="800">■ square</button>
+          <button class="size-item" data-w="1280" data-h="720">▬ landscape</button>
+          <button class="size-item" data-w="720" data-h="1280">▮ portrait</button>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="sidebar-section" id="history-sidebar-section" style="display:none;">
+        <p class="sidebar-label">recent</p>
+        <div class="history-list" id="history-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>powered by pollinations.ai</p>
+      </div>
+
+    </aside>
+
+    <!-- ===================== CHAT ===================== -->
+    <main class="chat-col">
+
+      <div class="chat-topbar">
+        <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <span class="chat-topbar-title">chat</span>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <!-- Welcome message -->
+        <div class="msg msg-ai">
+          <div class="msg-avatar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z" />
+            </svg>
+          </div>
+          <div class="msg-bubble">
+            <p>hey! describe anything you want to see — a place, a character, a vibe — and i'll generate it for you.</p>
+            <p style="margin-top: 8px; color: var(--text-muted);">tip: use the sidebar to pick a style first.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="chat-input-area">
+        <div class="chat-input-box">
+          <textarea id="prompt" rows="1" placeholder="describe your image..." aria-label="Image prompt"></textarea>
+          <button class="send-btn" id="gen-btn" aria-label="Generate image">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">ctrl + enter to send</p>
+      </div>
+
+    </main>
+
+    <!-- ===================== IMAGE PANEL ===================== -->
+    <section class="image-col" aria-label="Generated image panel">
+
+      <div class="image-panel-header">
+        <span class="panel-title">canvas</span>
+        <div class="panel-actions">
+          <button class="panel-btn" id="dl-btn" disabled aria-label="Download image">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            download
+          </button>
+          <button class="panel-btn" id="retry-btn" disabled aria-label="Regenerate image">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 .49-4.95" />
+            </svg>
+            regenerate
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-area" id="canvas-area" aria-live="polite">
+
+        <!-- Placeholder -->
+        <div class="placeholder" id="placeholder">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          <p>your image will appear here</p>
+        </div>
+
+        <!-- Result Image -->
+        <img id="result-img" class="result-img hidden" alt="AI generated image" />
+
+        <!-- Loading -->
+        <div class="loading-overlay hidden" id="loading" aria-hidden="true">
+          <div class="spinner"></div>
+          <p id="loading-text">generating...</p>
+        </div>
+
+      </div>
+
+      <!-- Image meta info -->
+      <div class="image-meta hidden" id="image-meta">
+        <span id="meta-style">—</span>
+        <span id="meta-size">—</span>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
