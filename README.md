@@ -1,6 +1,6 @@
-# Imagiq — AI Image Generator (UI)
+# Imagiq — AI Image Generator (UI) ✨
 
-## Project Information
+## 📁 Project Information
 
 | Field | Details |
 |-------|---------|
@@ -12,24 +12,24 @@
 
 ---
 
-## Project Overview
+## 💡 Project Overview
 
 A compact, client-side UI for generating AI images using Pollinations (image.pollinations.ai). Enter a text prompt, pick a style and size, and the app fetches a generated image and displays it in a canvas panel.
 
-## Demo
+## ▶️ Demo
 
 - Open `index.html` in your browser and try a prompt such as "golden retriever playing in a field".
 
-## Features
+## ✨ Features
 
-- Prompt-based image generation using Pollinations API (no server required).
-- Style presets (photo, anime, watercolor, oil paint, sketch, pixel, 3D render).
-- Size presets (square, landscape, portrait).
-- Session history with quick previews.
-- Download generated image and regenerate option.
-- Keyboard shortcut: Ctrl/Cmd + Enter to generate.
+- 📝 Prompt-based image generation using Pollinations API (no server required).
+- 🎨 Style presets (photo, anime, watercolor, oil paint, sketch, pixel, 3D render).
+- 📐 Size presets (square, landscape, portrait).
+- 🕘 Session history with quick previews.
+- ⬇️ Download generated image and regenerate option.
+- ⌨️ Keyboard shortcut: Ctrl/Cmd + Enter to generate.
 
-## How it works
+## ⚙️ How it works
 
 1. The UI builds a prompt string from the textarea plus the selected style.
 2. It forms a Pollinations URL: `https://image.pollinations.ai/prompt/{encodedPrompt}?width={w}&height={h}&seed={seed}&nologo=true`.
@@ -37,7 +37,7 @@ A compact, client-side UI for generating AI images using Pollinations (image.pol
 
 Note: images are requested directly from Pollinations (CORS depends on the remote service). No API key is required for this flow.
 
-## Usage
+## 🧭 Usage
 
 1. Open the project folder in your file manager and open `index.html` in a modern browser (Chrome/Firefox/Edge).
 2. Type a descriptive prompt in the textbox.
@@ -45,19 +45,19 @@ Note: images are requested directly from Pollinations (CORS depends on the remot
 4. Click the generate button or press `Ctrl/Cmd + Enter`.
 5. Click the generated preview to view in the canvas; use Download to save the image.
 
-## Notes & Troubleshooting
+## 🛠 Notes & Troubleshooting
 
 - If images fail to load, try regenerating (the UI will retry) or rephrase the prompt.
 - If your browser blocks mixed content or cross-origin requests, run a local static server (e.g., `npx http-server` or `python -m http.server`) and open `http://localhost:8080`.
 
-## Technology Used
+## 🧰 Technology Used
 
 - **HTML5** — Markup and semantic structure (`index.html`).
 - **CSS3** — Styling, responsive layout using Flexbox and CSS Grid (`style.css`).
 - **JavaScript (ES6)** — Client-side logic for prompt handling, image loading, and UI interactions (`script.js`).
 - **Pollinations** — Remote image generation service used via direct image URLs (`image.pollinations.ai`).
 
-## Project Structure
+## 🧩 Project Structure
 
 ```
 AI Image Generator UI/
@@ -67,7 +67,7 @@ AI Image Generator UI/
 └─ README.md          # Project documentation
 ```
 
-## How to Run (local)
+## ▶️ How to Run (local)
 
 1. Quick (no server): open `index.html` directly in a modern browser (Chrome/Firefox/Edge).
 
@@ -87,7 +87,7 @@ python -m http.server 8000
 
 Then open `http://localhost:8000` in your browser and use the UI.
 
-## Development
+## 🛠 Development
 
 - No build tools required — edit the `.html`, `.css`, and `.js` files directly. Reload the browser to see changes.
 
